@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منظومة عقد الحداثة</title>
+<style>
+body {
+font-family: system-ui, sans-serif;
+background: #f6f7fb;
+color: #1f2937;
+margin: 0;
+padding: 24px;
+}
+.box {
+max-width: 820px;
+margin: auto;
+background: white;
+border-radius: 14px;
+padding: 24px;
+box-shadow: 0 8px 24px rgba(0,0,0,.06);
+}
+input {
+width: 100%;
+box-sizing: border-box;
+padding: 12px;
+border: 1px solid #cbd5e1;
+border-radius: 8px;
+margin-bottom: 16px;
+font-size: 16px;
+}
+.card {
+border-right: 4px solid #0f766e;
+background: #f8fafc;
+padding: 14px 16px;
+border-radius: 8px;
+margin-bottom: 12px;
+}
+.title {
+font-weight: bold;
+color: #0f766e;
+margin-bottom: 6px;
+}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>منظومة «عِقْد الحداثة»</h1>
+<input id="q" placeholder="ابحث عن شاعر أو مدرسة أدبية...">
+<div id="list"></div>
+</div>
+
+<script>
+const data = [
+{sec:"النهضة",verse:"بدأ الحديث برحلة وبعثة وصحافة ومطابع وترجمة"},
+{sec:"الإحياء والديوان وأبولو والمهجر والتفعيلة",verse:"البارودي وشوقي، مدرسة الديوان، أبولو، المهجر، السياب ونازك"},
+{sec:"شعر المعاصرة - المشرق",verse:"أدونيس، نزار قباني، محمود درويش، فدوى طوقان"},
+{sec:"شعر المعاصرة - المغرب العربي",verse:"محمد بنيس، شعراء تونس وليبيا"},
+{sec:"الرواية المعاصرة - المشرق والمغرب",verse:"نجيب محفوظ، صنع الله إبراهيم، غسان كنفاني، واسيني الأعرج، محمد ديب، إبراهيم الكوني، أحلام مستغانمي"}
+];
+
+const list = document.getElementById("list");
+const q = document.getElementById("q");
+
+function render(filter = "") {
+list.innerHTML = data
+.filter(x => (x.sec + x.verse).includes(filter.trim()))
+.map(x => `<div class="card">
+<div class="title">${x.sec}</div>
+<div>${x.verse}</div>
+</div>`).join("") || "<p>لا توجد نتائج مطابقة.</p>";
+}
+
+q.addEventListener("input", e => render(e.target.value));
+render();
+</script>
+</body>
+</html>
